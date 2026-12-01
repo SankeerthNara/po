@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-30",
-  "total": 35,
+  "updated": "2026-12-01",
+  "total": 36,
   "repos": [
     {
       "full": "Termix-SSH/Termix",
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16156,
+      "stars": 16162,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -30,7 +30,7 @@
       "owner": "mozilla-mobile",
       "name": "firefox-ios",
       "url": "https://github.com/mozilla-mobile/firefox-ios",
-      "stars": 13087,
+      "stars": 13088,
       "language": "Swift",
       "description": "Firefox for iOS",
       "prs": [
@@ -65,7 +65,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12482,
+      "stars": 12487,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -123,7 +123,7 @@
       "owner": "microsoft",
       "name": "hve-core",
       "url": "https://github.com/microsoft/hve-core",
-      "stars": 1652,
+      "stars": 1653,
       "language": "PowerShell",
       "description": "A refined collection of Hypervelocity Engineering components (instructions, prompts, agents, and skills) to start your project off right, or upgrade your existing projects to get the most out of GitHub Copilot",
       "prs": [
@@ -140,7 +140,7 @@
       "owner": "google",
       "name": "xrblocks",
       "url": "https://github.com/google/xrblocks",
-      "stars": 528,
+      "stars": 530,
       "language": "TypeScript",
       "description": "XR Blocks is a lightweight WebXR + AI library for rapidly prototyping advanced AI + XR experiences.",
       "prs": [
@@ -149,6 +149,23 @@
           "title": "Fix read-buffer composition in OcclusionPass",
           "url": "https://github.com/google/xrblocks/pull/533",
           "merged": "2026-08-16"
+        }
+      ]
+    },
+    {
+      "full": "gazebosim/gz-sensors",
+      "owner": "gazebosim",
+      "name": "gz-sensors",
+      "url": "https://github.com/gazebosim/gz-sensors",
+      "stars": 178,
+      "language": "C++",
+      "description": "Provides numerous sensor models designed to generate realistic data from simulation environments.",
+      "prs": [
+        {
+          "number": 702,
+          "title": "WideAngleCameraSensor: publish camera_info that matches the lens",
+          "url": "https://github.com/gazebosim/gz-sensors/pull/702",
+          "merged": "2026-12-01"
         }
       ]
     },
