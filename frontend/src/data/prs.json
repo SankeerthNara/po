@@ -1,13 +1,30 @@
 {
-  "updated": "2026-12-04",
-  "total": 36,
+  "updated": "2026-12-05",
+  "total": 37,
   "repos": [
+    {
+      "full": "opencv/opencv",
+      "owner": "opencv",
+      "name": "opencv",
+      "url": "https://github.com/opencv/opencv",
+      "stars": 91847,
+      "language": "C++",
+      "description": "Open Source Computer Vision Library",
+      "prs": [
+        {
+          "number": 30722,
+          "title": "doc: depth map tutorial: compare StereoBM and StereoSGBM, convert disparity to depth",
+          "url": "https://github.com/opencv/opencv/pull/30722",
+          "merged": "2026-12-05"
+        }
+      ]
+    },
     {
       "full": "Termix-SSH/Termix",
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16185,
+      "stars": 16186,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -65,7 +82,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12511,
+      "stars": 12513,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -82,7 +99,7 @@
       "owner": "microsoft",
       "name": "aspire",
       "url": "https://github.com/microsoft/aspire",
-      "stars": 6473,
+      "stars": 6474,
       "language": "C#",
       "description": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
       "prs": [
