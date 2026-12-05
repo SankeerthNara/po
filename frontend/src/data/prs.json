@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 91847,
+      "stars": 91852,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -24,7 +24,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16186,
+      "stars": 16195,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -47,7 +47,7 @@
       "owner": "mozilla-mobile",
       "name": "firefox-ios",
       "url": "https://github.com/mozilla-mobile/firefox-ios",
-      "stars": 13084,
+      "stars": 13083,
       "language": "Swift",
       "description": "Firefox for iOS",
       "prs": [
@@ -82,7 +82,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12513,
+      "stars": 12516,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -99,7 +99,7 @@
       "owner": "microsoft",
       "name": "aspire",
       "url": "https://github.com/microsoft/aspire",
-      "stars": 6474,
+      "stars": 6475,
       "language": "C#",
       "description": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
       "prs": [
