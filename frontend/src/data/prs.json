@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-07",
-  "total": 37,
+  "total": 38,
   "repos": [
     {
       "full": "opencv/opencv",
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 91876,
+      "stars": 91882,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -82,7 +82,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12521,
+      "stars": 12527,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -140,7 +140,7 @@
       "owner": "microsoft",
       "name": "hve-core",
       "url": "https://github.com/microsoft/hve-core",
-      "stars": 1663,
+      "stars": 1664,
       "language": "PowerShell",
       "description": "A refined collection of Hypervelocity Engineering components (instructions, prompts, agents, and skills) to start your project off right, or upgrade your existing projects to get the most out of GitHub Copilot",
       "prs": [
@@ -157,7 +157,7 @@
       "owner": "google",
       "name": "xrblocks",
       "url": "https://github.com/google/xrblocks",
-      "stars": 536,
+      "stars": 537,
       "language": "TypeScript",
       "description": "XR Blocks is a lightweight WebXR + AI library for rapidly prototyping advanced AI + XR experiences.",
       "prs": [
@@ -183,6 +183,23 @@
           "title": "WideAngleCameraSensor: publish camera_info that matches the lens",
           "url": "https://github.com/gazebosim/gz-sensors/pull/702",
           "merged": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "full": "gazebosim/gz-physics",
+      "owner": "gazebosim",
+      "name": "gz-physics",
+      "url": "https://github.com/gazebosim/gz-physics",
+      "stars": 95,
+      "language": "C++",
+      "description": "Abstract physics interface designed to support simulation and rapid development of robot applications.",
+      "prs": [
+        {
+          "number": 1187,
+          "title": "dartsim: return nullptr from GetWorld for unknown worlds",
+          "url": "https://github.com/gazebosim/gz-physics/pull/1187",
+          "merged": "2026-12-07"
         }
       ]
     },
