@@ -207,15 +207,19 @@ form?.addEventListener('submit', async (e) => {
   btn.disabled = true;
   status.textContent = 'Sending…';
   try {
+    // FormSubmit sometimes stops answering; give up after 15 s instead of showing "Sending…" forever.
     const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
+      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(15000),
     });
     const data = await res.json();
     if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
     form.reset();
     status.textContent = 'Thanks, your message is on its way.';
   } catch {
-    status.innerHTML = 'Couldn\'t send that. Please email <a href="mailto:sankeerthnara@gmail.com">sankeerthnara@gmail.com</a>.';
+    // Keep what they typed: hand it to their mail app (body capped, some clients reject mailto links over ~2k chars).
+    const f = new FormData(form);
+    const mail = `mailto:sankeerthnara@gmail.com?subject=${encodeURIComponent(`Message from ${f.get('name') || 'your site'}`)}&body=${encodeURIComponent(`${String(f.get('message') || '').slice(0, 1800)}\n\n${f.get('email') || ''}`)}`;
+    status.innerHTML = `The form isn't responding right now. <a href="${mail}">Send it by email instead</a>; your message is already filled in.`;
   } finally {
     btn.disabled = false;
   }
