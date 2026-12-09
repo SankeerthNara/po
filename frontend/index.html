@@ -172,13 +172,15 @@
       <section class="write" id="message" aria-labelledby="write-h">
         <p class="label">// Message</p>
         <h2 id="write-h" class="write-title">send me a message.</h2>
-        <!-- Posts to FormSubmit, which forwards to my inbox; main.js submits it inline, this action is the no-JS fallback. -->
-        <form class="write-form" action="https://formsubmit.co/sankeerthnara@gmail.com" method="POST">
+        <!-- Posts to Web3Forms, which forwards to my inbox; main.js submits it inline, this action is the no-JS fallback. The access key is public by design. -->
+        <form class="write-form" action="https://api.web3forms.com/submit" method="POST">
           <label>Name<input name="name" autocomplete="name" required maxlength="100" /></label>
           <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
           <label class="wide">Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
-          <input type="hidden" name="_subject" value="New message from sankeerthnara.in" />
-          <input type="text" name="_honey" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="access_key" value="a11239e4-5075-4d01-884a-c995fecf051c" />
+          <input type="hidden" name="subject" value="New message from sankeerthnara.in" />
+          <input type="hidden" name="from_name" value="sankeerthnara.in" />
+          <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="wide write-foot"><button class="pill" type="submit">Send message</button><span class="write-status" role="status"></span></p>
         </form>
       </section>

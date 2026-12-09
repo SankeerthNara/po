@@ -199,7 +199,7 @@ if (!reduced) {
   });
 }
 
-// ---------- Message form: submit inline; without JS the form posts to FormSubmit directly ----------
+// ---------- Message form: submit inline; without JS the form posts to Web3Forms directly ----------
 const form = $('.write-form');
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -207,8 +207,8 @@ form?.addEventListener('submit', async (e) => {
   btn.disabled = true;
   status.textContent = 'Sending…';
   try {
-    // FormSubmit sometimes stops answering; give up after 15 s instead of showing "Sending…" forever.
-    const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    // If the form service stops answering, give up after 15 s instead of showing "Sending…" forever.
+    const res = await fetch(form.action, {
       method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(15000),
     });
     const data = await res.json();
