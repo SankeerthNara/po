@@ -10,7 +10,7 @@ const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return `${+d} ${MON
 const fmtStars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n));
 const ext = 'target="_blank" rel="noopener"';
 const title = (p) => titleOverrides[p.url] ?? p.title;
-const NAMES = { 'mozilla-mobile/firefox-ios': 'Firefox for iOS', 'microsoft/aspire': 'Microsoft Aspire', 'google/xrblocks': 'Google XR Blocks' };
+const NAMES = { 'opencv/opencv': 'OpenCV', 'mozilla-mobile/firefox-ios': 'Firefox for iOS', 'microsoft/aspire': 'Microsoft Aspire', 'google/xrblocks': 'Google XR Blocks' };
 
 export const prTotal = prs.total;
 export const prUpdated = prs.updated;
@@ -61,7 +61,7 @@ export function renderRepos() {
 }
 
 // Featured contributions, shown like testimonials: the summary is the quote, the org avatar the switcher.
-const FEATURED = ['mozilla-mobile/firefox-ios', 'microsoft/aspire', 'Termix-SSH/Termix'];
+const FEATURED = ['opencv/opencv', 'mozilla-mobile/firefox-ios', 'microsoft/aspire'];
 const featured = FEATURED.map((full) => prs.repos.find((r) => r.full === full)).filter(Boolean);
 export function renderQuotes() {
   return featured
@@ -90,14 +90,10 @@ export function renderOrgs() {
   return `<div class="logos-track">${items}${items}</div>`;
 }
 
-// Problem solving: LeetCode and Codeforces cards from cp.json (refreshed on build).
+// Problem solving: LeetCode card, and JEE ranks in place of the Codeforces rating until that is a positive signal from cp.json (refreshed on build).
 export function renderCp() {
-  const lc = cp.leetcode, cf = cp.codeforces;
+  const lc = cp.leetcode;
   const bar = (label, n) => `<li><span>${label}</span><i style="--w:${((n / lc.solved) * 100).toFixed(1)}%"></i><b>${n}</b></li>`;
-  // Rating line: x spaced by contest, y scaled between 0 and the next 400 above the peak.
-  const top = Math.ceil((cf.maxRating + 1) / 400) * 400;
-  const pts = cf.history.map((h, i) => [cf.history.length > 1 ? 20 + (i / (cf.history.length - 1)) * 360 : 200, 150 - (h.rating / top) * 130]);
-  const line = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   return `<article class="cp-card">
   <header><h3>LeetCode</h3><a class="pill" href="https://leetcode.com/u/${lc.handle}/" target="_blank" rel="noopener">@${lc.handle}</a></header>
   <p class="cp-big"><span data-count="${lc.solved}">${lc.solved}</span></p>
@@ -106,15 +102,10 @@ export function renderCp() {
   <p class="cp-foot"><b>${lc.activeDays}</b> active days this year</p>
 </article>
 <article class="cp-card dark">
-  <header><h3>Codeforces</h3><a class="pill" href="https://codeforces.com/profile/${cf.handle}" target="_blank" rel="noopener">@${cf.handle}</a></header>
-  <p class="cp-big"><span data-count="${cf.rating}">${cf.rating}</span></p>
-  <p class="cp-sub">Rating, ${cf.rank} (max ${cf.maxRating})</p>
-  <svg class="cp-chart" viewBox="0 0 400 160" role="img" aria-label="Rating after each of ${cf.contests} contests: ${cf.history.map((h) => h.rating).join(', ')}">
-    <line x1="0" x2="400" y1="${(150 - (cf.maxRating / top) * 130).toFixed(1)}" y2="${(150 - (cf.maxRating / top) * 130).toFixed(1)}" class="peak" />
-    <polyline points="${line}" class="rate" />
-    ${pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"><title>${cf.history[i].date}: ${cf.history[i].rating}</title></circle>`).join('')}
-  </svg>
-  <dl class="cp-foot"><div><dt>${cf.solved}</dt><dd>problems solved</dd></div><div><dt>${cf.contests}</dt><dd>rated contests</dd></div></dl>
+  <header><h3>JEE 2025</h3></header>
+  <p class="cp-big"><span data-count="3865">3865</span></p>
+  <p class="cp-sub">All India Rank, JEE Advanced</p>
+  <dl class="cp-foot"><div><dt>2593</dt><dd>All India Rank, JEE Main</dd></div></dl>
 </article>`;
 }
 export const cpTotal = (cp.leetcode?.solved ?? 0) + (cp.codeforces?.solved ?? 0);

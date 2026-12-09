@@ -25,11 +25,19 @@ export const projects = [
   },
   {
     id: 'vision',
-    category: 'Edge AI, computer vision',
-    name: 'On-Device Vision Pipeline',
-    body: 'Runs depth estimation, instance segmentation and 6-DoF pose estimation together on a live camera feed, on the NPU of a Snapdragon 8 Gen 3 dev kit. Swapping to a smaller depth model shrank it from 682 MB to 50 MB.',
-    stack: ['Kotlin', 'CameraX', 'YOLOv8-seg', 'Depth Anything V2'],
-    links: [{ label: 'Source code', href: 'https://github.com/SankeerthNara/ESW-Project' }],
+    category: 'Research, edge AI',
+    name: 'GraspBudget',
+    body: 'What does a robot gripper need from a phone chip to grab the right thing? Distance from an object\'s known size and its mask beats Depth Anything V2 on all 10 BOP datasets, with up to 16.6x lower median error. On the Snapdragon 8 Gen 3 NPU, INT8 segmentation takes 1.38 ms, and a second NPU workload adds a near-constant 2.9 to 4.0 ms.',
+    stack: ['Python', 'C++', 'Kotlin', 'Qualcomm QNN', 'YOLOv8-seg'],
+    links: [{ label: 'Pipeline source', href: 'https://github.com/SankeerthNara/ESW-Project' }],
+  },
+  {
+    id: 'poshan',
+    category: 'Hackathon, health',
+    name: 'Poshan Lens',
+    body: 'A child\'s height from a 9-second phone video, for Anganwadi workers who have no measuring board. ARCore camera poses and SAM 3.1 masks give the height, deterministic code computes the WHO z-scores, and the parent gets a message in their own language. Built for the Meta Global AI Developer Hackathon 2026.',
+    stack: ['Python', 'ARCore', 'WebXR', 'SAM 3.1'],
+    links: [{ label: 'Source code', href: 'https://github.com/SankeerthNara/meta-hackathon-2026' }],
   },
   {
     id: 'tracker',
@@ -54,30 +62,6 @@ export const projects = [
     ],
   },
   {
-    id: 'faceplay',
-    category: 'Computer vision',
-    name: 'Face Recognition Tic-Tac-Toe',
-    body: 'Multiplayer Tic-Tac-Toe that checks who you are before it lets you play. Each player is identified with OpenCV and DeepFace, so nobody takes a turn for someone else.',
-    stack: ['Python', 'OpenCV', 'DeepFace'],
-    links: [{ label: 'Source code', href: 'https://github.com/SankeerthNara/tic-tac-toe' }],
-  },
-  {
-    id: 'twixt',
-    category: 'Game, C',
-    name: 'Command-Line Twixt',
-    body: 'The connection board game Twixt, played in a terminal. Complete game logic, move validation and an interactive game loop, written in C.',
-    stack: ['C'],
-    links: [{ label: 'Source code', href: 'https://github.com/SankeerthNara/CLI-twixt' }],
-  },
-  {
-    id: 'player',
-    category: 'CLI tool, C',
-    name: 'Command-Line Music Player',
-    body: 'A small music player for the shell. Play, pause, skip tracks and move through a playlist without leaving the terminal.',
-    stack: ['C'],
-    links: [{ label: 'Source code', href: 'https://github.com/SankeerthNara/Command-Line-Music-Player' }],
-  },
-  {
     id: 'site',
     category: 'Web, motion',
     name: 'This website',
@@ -89,6 +73,10 @@ export const projects = [
 
 // Plain-English summaries for the repos worth explaining; others show raw PR titles.
 export const repoNotes = {
+  'opencv/opencv': 'Wrote the depth-map tutorial: StereoBM against StereoSGBM, and how to turn disparity into metric depth.',
+  'kornia/kornia': 'Kept the Resize augmentation finite when an image axis is one pixel wide.',
+  'gazebosim/gz-sensors': 'Made the wide-angle camera publish camera_info that matches its actual lens.',
+  'gazebosim/gz-physics': 'Made the DART plugin return nullptr instead of crashing when asked for a world that does not exist.',
   'Termix-SSH/Termix': 'Added an "Open File Manager" action to terminal tabs and fixed autocomplete contrast across themes.',
   'mozilla-mobile/firefox-ios': 'Moved Microsurvey state to the @Copyable macro and removed dead translation, notification and telemetry code.',
   'microsoft/aspire': 'Brought deploy, publish and project-creation workflows into the Aspire editor pane, plus a fast path for release PRs.',
@@ -117,5 +105,5 @@ export const titleOverrides = {
 export const skills = {
   'Languages I write': ['C', 'C++', 'Python', 'JavaScript', 'SQL', 'HTML', 'CSS', 'Bash'],
   'Tools I use': ['Git', 'GitHub', 'GitHub Actions', 'React', 'FastAPI', 'DeepFace', 'OpenCV'],
-  'Learning now': ['Node.js', 'Backend systems', 'Artificial intelligence','Computer vision', 'Open-source architecture'],
+  'Working on now': ['On-device inference', 'NPU latency measurement', 'ONNX runtimes', 'Computer vision'],
 };
