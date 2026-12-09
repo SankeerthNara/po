@@ -55,19 +55,75 @@ if (!reduced) {
   });
 }
 
-// ---------- Intro: black screen, the portrait card brightens out of it, the name slides up ----------
+// ---------- Opening: the name lands on a split-flap board, then "Student / Developer" is typed below ----------
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function flapBoard(loader) {
+  const rows = ['SANKEERTH', 'NARA'];
+  loader.innerHTML = `<div class="board">${rows.map((w) => `<div class="board-row">${[...w].map((c) => `<span class="flap" data-c="${c}"><span class="t"></span><span class="b"></span><span class="ft"></span><span class="fb"></span></span>`).join('')}</div>`).join('')}</div><p class="typed"></p>`;
+  const tl = gsap.timeline();
+  $$('.flap', loader).forEach((tile, i) => {
+    const [t, b, ft, fb] = tile.children;
+    // Spin through a few random letters, more for tiles further right, then land on the real one.
+    const seq = [...Array(3 + i % 5)].map(() => ABC[Math.floor(Math.random() * 26)]).concat(tile.dataset.c);
+    let cur = ' ';
+    b.textContent = ft.textContent = cur;
+    const flips = gsap.timeline();
+    seq.forEach((next) => {
+      flips.call(() => { t.textContent = fb.textContent = next; ft.textContent = cur; })
+        .fromTo(ft, { rotateX: 0 }, { rotateX: -90, duration: 0.035, ease: 'none' })
+        .fromTo(fb, { rotateX: 90 }, { rotateX: 0, duration: 0.035, ease: 'none' })
+        // Lay the top flap flat again: edge-on under perspective it still shows as a dark sliver over the letter.
+        .call(() => { b.textContent = ft.textContent = cur = next; gsap.set(ft, { rotateX: 0 }); });
+    });
+    tl.add(flips, (i % 9) * 0.04 + (i >= 9 ? 0.12 : 0));
+  });
+  // Typewriter, one character at a time with a little human unevenness.
+  const typed = $('.typed', loader), text = 'Student / Developer';
+  [...text].forEach((_, k) => tl.call(() => { typed.textContent = text.slice(0, k + 1); }, null, `>+=${0.045 + Math.random() * 0.05}`));
+  return tl;
+}
+
+// RGB glitch in uneven bursts: each frame picks a new colour split, row shifts and sometimes a torn slice; it ends clean.
+function glitch(loader) {
+  const rows = $$('.board-row, .typed', loader), rnd = (a) => (Math.random() * 2 - 1) * a;
+  const tl = gsap.timeline();
+  const frame = (strength) => () => {
+    gsap.set(loader, { '--split': Math.round(2 + Math.random() * 7 * strength) });
+    rows.forEach((row) => {
+      const y = Math.random() * 80, h = 4 + Math.random() * 14; // a horizontal band that drops out
+      gsap.set(row, { '--dx': Math.round(rnd(9 * strength)), '--skew': rnd(8 * strength).toFixed(1),
+        '--cut': Math.random() < 0.45 ? `polygon(0 0,100% 0,100% ${y}%,0 ${y}%,0 ${y + h}%,100% ${y + h}%,100% 100%,0 100%)` : 'none' });
+    });
+  };
+  const calm = () => { gsap.set(loader, { '--split': 0 }); gsap.set(rows, { '--dx': 0, '--skew': 0, '--cut': 'none' }); };
+  // Three bursts (short, long, short) with quiet gaps, like a bad signal.
+  [[0, 3, 0.7], [0.2, 5, 1], [0.5, 2, 0.5]].forEach(([start, n, strength]) => {
+    for (let k = 0; k < n; k++) tl.call(frame(strength), null, start + k * 0.04);
+    tl.call(calm, null, start + n * 0.04);
+  });
+  return tl;
+}
+
+// ---------- Intro: the board, then the portrait card brightens out of the black and the name slides up ----------
 function intro() {
   html.classList.remove('js-pre');
   if (reduced) return;
   html.classList.add('loading');
+  const board = flapBoard($('.loader'));
+  const glitchAt = board.duration() + 0.35; // hold the finished board for a beat, then glitch it
+  const at = glitchAt + 0.75; // the page starts to open once the glitch has played
+  const loader = $('.loader');
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .set('.hero-card', { filter: 'brightness(0.1)', scale: 1.12 })
-    .to('.loader', { opacity: 0, duration: 0.9, ease: 'power2.inOut', onComplete: () => html.classList.remove('loading') }, 0.35)
-    .to('.hero-card', { filter: 'brightness(1)', scale: 1, duration: 1.8 }, 0.45)
-    .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.9)
-    .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, 1.1)
-    .from('.hero-intro, .chips li, .stats > div', { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, 1.25)
-    .from('.notch, .hero-side > *', { scale: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, 1.4);
+    .add(board, 0)
+    .add(glitch(loader), glitchAt)
+    // Opening: the intro screen slides up off the top like a shutter, uncovering the site.
+    .to(loader, { yPercent: -100, duration: 1.1, ease: 'power4.inOut', onComplete: () => { html.classList.remove('loading'); loader.replaceChildren(); gsap.set(loader, { clearProps: 'all' }); } }, at)
+    .to('.hero-card', { filter: 'brightness(1)', scale: 1, duration: 1.8 }, at - 0.3)
+    .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, at + 0.1)
+    .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, at + 0.3)
+    .from('.hero-intro, .chips li, .stats > div', { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, at + 0.45)
+    .from('.notch, .hero-side > *', { scale: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, at + 0.6);
   gsap.to('.hero-portrait', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(intro);
