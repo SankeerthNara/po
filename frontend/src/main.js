@@ -113,7 +113,7 @@ if (canHover && !reduced) {
   const xTo = gsap.quickTo(bubble, 'x', { duration: 0.45, ease: 'power3' });
   const yTo = gsap.quickTo(bubble, 'y', { duration: 0.45, ease: 'power3' });
   gsap.set(bubble, { xPercent: -50, yPercent: -50, scale: 0 });
-  $$('.card-visual').forEach((v) => {
+  $$('a.card-visual').forEach((v) => {
     v.addEventListener('pointerenter', (e) => { gsap.set(bubble, { x: e.clientX, y: e.clientY }); gsap.to(bubble, { scale: 1, duration: 0.4, ease: 'back.out(2)', overwrite: 'auto' }); });
     v.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
     v.addEventListener('pointerleave', () => gsap.to(bubble, { scale: 0, duration: 0.3, overwrite: 'auto' }));

@@ -21,14 +21,17 @@ export function renderProjects() {
   return projects
     .map(
       (p) => `<article class="card">
-  <a class="card-visual" href="${esc(p.links[0].href)}" ${ext} aria-label="${esc(`${p.name}: ${p.links[0].label}`)}">
+  ${p.links.length
+    ? `<a class="card-visual" href="${esc(p.links[0].href)}" ${ext} aria-label="${esc(`${p.name}: ${p.links[0].label}`)}">`
+    : '<div class="card-visual">'}
     <div class="visual" data-visual="${p.id}" aria-hidden="true"></div>
-  </a>
+  ${p.links.length ? '</a>' : '</div>'}
   <div class="card-copy">
     <p class="card-kicker">(${esc(p.category)})</p>
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.body)}</p>
     <ul class="card-tags">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+    ${p.note ? `<p class="card-kicker">${esc(p.note)}</p>` : ''}
     <p class="card-links">${p.links.map((l) => `<a class="pill" href="${esc(l.href)}" ${ext}>${esc(l.label)}</a>`).join('')}</p>
   </div>
 </article>`,
@@ -90,10 +93,14 @@ export function renderOrgs() {
   return `<div class="logos-track">${items}${items}</div>`;
 }
 
-// Problem solving: LeetCode card, and JEE ranks in place of the Codeforces rating until that is a positive signal from cp.json (refreshed on build).
+// Problem solving: LeetCode and Codeforces cards from cp.json (refreshed on build).
 export function renderCp() {
-  const lc = cp.leetcode;
+  const lc = cp.leetcode, cf = cp.codeforces;
   const bar = (label, n) => `<li><span>${label}</span><i style="--w:${((n / lc.solved) * 100).toFixed(1)}%"></i><b>${n}</b></li>`;
+  // Rating line: x spaced by contest, y scaled between 0 and the next 400 above the peak.
+  const top = Math.ceil((cf.maxRating + 1) / 400) * 400;
+  const pts = cf.history.map((h, i) => [cf.history.length > 1 ? 20 + (i / (cf.history.length - 1)) * 360 : 200, 150 - (h.rating / top) * 130]);
+  const line = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   return `<article class="cp-card">
   <header><h3>LeetCode</h3><a class="pill" href="https://leetcode.com/u/${lc.handle}/" target="_blank" rel="noopener">@${lc.handle}</a></header>
   <p class="cp-big"><span data-count="${lc.solved}">${lc.solved}</span></p>
@@ -102,10 +109,15 @@ export function renderCp() {
   <p class="cp-foot"><b>${lc.activeDays}</b> active days this year</p>
 </article>
 <article class="cp-card dark">
-  <header><h3>JEE 2025</h3></header>
-  <p class="cp-big"><span data-count="3865">3865</span></p>
-  <p class="cp-sub">All India Rank, JEE Advanced</p>
-  <dl class="cp-foot"><div><dt>2593</dt><dd>All India Rank, JEE Main</dd></div></dl>
+  <header><h3>Codeforces</h3><a class="pill" href="https://codeforces.com/profile/${cf.handle}" target="_blank" rel="noopener">@${cf.handle}</a></header>
+  <p class="cp-big"><span data-count="${cf.rating}">${cf.rating}</span></p>
+  <p class="cp-sub">Rating, ${cf.rank} (max ${cf.maxRating})</p>
+  <svg class="cp-chart" viewBox="0 0 400 160" role="img" aria-label="Rating after each of ${cf.contests} contests: ${cf.history.map((h) => h.rating).join(', ')}">
+    <line x1="0" x2="400" y1="${(150 - (cf.maxRating / top) * 130).toFixed(1)}" y2="${(150 - (cf.maxRating / top) * 130).toFixed(1)}" class="peak" />
+    <polyline points="${line}" class="rate" />
+    ${pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"><title>${cf.history[i].date}: ${cf.history[i].rating}</title></circle>`).join('')}
+  </svg>
+  <dl class="cp-foot"><div><dt>${cf.solved}</dt><dd>problems solved</dd></div><div><dt>${cf.contests}</dt><dd>rated contests</dd></div></dl>
 </article>`;
 }
 export const cpTotal = (cp.leetcode?.solved ?? 0) + (cp.codeforces?.solved ?? 0);

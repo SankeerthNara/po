@@ -227,7 +227,87 @@ function poshan(el) {
   return tl;
 }
 
-const BUILDERS = { shuttle, site, tabby, vision, tracker, jam, poshan };
+// ---------- Compute cluster: scheduler hands jobs out; a worker dies and its job moves on ----------
+function cluster(el) {
+  const box = (x, y, w, h, cls = '') => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#18171a" stroke="rgba(255,255,255,.14)"/>`;
+  const workers = [40, 160, 280];
+  el.innerHTML = svg(400, 215, `<style>.k{font:600 10.5px 'Inter Tight Variable',sans-serif;fill:rgba(243,241,236,.6)}</style>
+    ${box(140, 20, 120, 44)}<text x="200" y="47" text-anchor="middle" class="k">Scheduler</text>
+    ${workers.map((x, i) => `<path d="M200 64L${x + 40} 140" stroke="rgba(243,241,236,.18)" stroke-width="1.2"/>${box(x, 140, 80, 44, `w w${i}`)}<text x="${x + 40}" y="167" text-anchor="middle" class="k">Worker ${i + 1}</text>`).join('')}
+    <circle class="job" cx="200" cy="64" r="6" fill="${C.accent}"/>
+    <circle class="beat" cx="80" cy="140" r="4" fill="${C.paper}"/>
+    <path class="x" d="M184 154l16 16M200 154l-16 16" stroke="#c9563c" stroke-width="2.5" opacity="0"/>`);
+
+  const q = gsap.utils.selector(el);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, paused: true });
+  tl.set(q('.job'), { x: 0, y: 0, opacity: 1 }).set(q('.x'), { opacity: 0 }).set(q('.w1'), { opacity: 1 })
+    .fromTo(q('.beat'), { y: 0, opacity: 1 }, { y: -76, x: 120, opacity: 0, duration: 0.8, repeat: 1 })
+    .to(q('.job'), { x: 0, y: 82, duration: 0.8, ease: 'power2.inOut' })
+    .to(q('.x'), { opacity: 1, duration: 0.2 }, '+=0.6')
+    .to(q('.w1'), { opacity: 0.35, duration: 0.3 }, '<')
+    .to(q('.job'), { x: 120, y: 82, duration: 0.9, ease: 'power2.inOut' }, '+=0.4')
+    .to(q('.job'), { opacity: 0, duration: 0.3 }, '+=1.2');
+  return tl;
+}
+
+// ---------- Shell + MLFQ: a job-control session types itself out ----------
+function shell(el) {
+  const lines = ['$ sleep 30 &', '[1] 4121', '$ cat log.txt | grep err > out.txt', '$ vim notes', '^Z  [2] Stopped  vim notes', '$ fg %2'];
+  el.innerHTML = svg(400, 215, `<style>.t{font:500 12px ui-monospace,Consolas,monospace;fill:${C.paper}}.d{fill:rgba(243,241,236,.5)}</style>
+    <rect x="12" y="16" width="376" height="183" rx="10" fill="#18171a" stroke="rgba(255,255,255,.12)"/>
+    ${lines.map((l, i) => `<text x="30" y="${48 + i * 26}" class="t ln ${l.startsWith('$') ? '' : 'd'}">${l.replace(/&/g, '&amp;').replace(/>/g, '&gt;')}</text>`).join('')}
+    <rect class="cur" x="30" y="38" width="7" height="13" fill="${C.accent}"/>`);
+  const q = gsap.utils.selector(el);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.6, paused: true });
+  tl.set(q('.ln'), { opacity: 0 });
+  q('.ln').forEach((t, i) => tl.to(t, { opacity: 1, duration: 0.05 }, i * 0.55).set(q('.cur'), { y: i * 26 + 26 }, i * 0.55));
+  tl.to(q('.ln'), { opacity: 0, duration: 0.3 }, '+=2');
+  return tl;
+}
+
+// ---------- Mastermind over UDP: DATA goes out, gets lost once, is re-sent and ACKed ----------
+function mastermind(el) {
+  const end = (x, label) => `<rect x="${x}" y="40" width="96" height="136" rx="10" fill="#18171a" stroke="rgba(255,255,255,.12)"/><text x="${x + 48}" y="196" text-anchor="middle" class="k">${label}</text>`;
+  const pkt = (cls, label, fill) => `<g class="${cls}"><rect x="112" y="0" width="52" height="20" rx="4" fill="${fill}"/><text x="138" y="14" text-anchor="middle" class="p">${label}</text></g>`;
+  el.innerHTML = svg(400, 215, `<style>.k{font:600 10.5px 'Inter Tight Variable',sans-serif;fill:rgba(243,241,236,.6)}.p{font:700 9.5px ui-monospace,Consolas,monospace;fill:#0e0e0e}</style>
+    ${end(14, 'Player 1')}${end(290, 'Player 2')}
+    <path d="M110 108h180" stroke="rgba(243,241,236,.15)" stroke-dasharray="4 5"/>
+    <g transform="translate(0 70)">${pkt('d1', 'DATA 7', C.accent)}</g>
+    <g transform="translate(0 70)">${pkt('d2', 'DATA 7', C.accent)}</g>
+    <g transform="translate(0 116)">${pkt('ack', 'ACK 7', C.paper)}</g>
+    <text class="lost" x="200" y="64" text-anchor="middle" style="font:600 10.5px 'Inter Tight Variable',sans-serif;fill:#c9563c">lost</text>`);
+  const q = gsap.utils.selector(el);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, paused: true });
+  tl.set(q('.d1, .d2, .ack'), { x: 0, opacity: 0 }).set(q('.lost'), { opacity: 0 })
+    .to(q('.d1'), { opacity: 1, duration: 0.1 })
+    .to(q('.d1'), { x: 60, duration: 0.6, ease: 'none' })
+    .to(q('.d1'), { opacity: 0, duration: 0.2 }).to(q('.lost'), { opacity: 1, duration: 0.2 }, '<')
+    .to(q('.d2'), { opacity: 1, duration: 0.1 }, '+=0.5').to(q('.lost'), { opacity: 0, duration: 0.2 }, '<')
+    .to(q('.d2'), { x: 128, duration: 1, ease: 'none' })
+    .to(q('.d2'), { opacity: 0, duration: 0.15 })
+    .set(q('.ack'), { x: 128, opacity: 1 })
+    .to(q('.ack'), { x: 0, duration: 1, ease: 'none' })
+    .to(q('.ack'), { opacity: 0, duration: 0.3 }, '+=0.6');
+  return tl;
+}
+
+// ---------- Parallel Bellman-Ford: measured runtimes, and the jump once threads spill onto E cores ----------
+function bellman(el) {
+  const runs = [['1 thread', 84.2], ['6 threads', 19.1], ['8 threads', 28.7]]; // ms; 1-thread = 19.1 x 4.41 speedup from the report
+  const h = (ms) => (ms / 84.2) * 130;
+  el.innerHTML = svg(400, 215, `<style>.k{font:600 10.5px 'Inter Tight Variable',sans-serif;fill:rgba(243,241,236,.6)}.v{font:700 12px 'Inter Tight Variable',sans-serif;fill:${C.paper}}</style>
+    <rect x="12" y="16" width="376" height="183" rx="10" fill="#18171a" stroke="rgba(255,255,255,.12)"/>
+    <path d="M40 168h330" stroke="rgba(243,241,236,.2)"/>
+    ${runs.map(([k, ms], i) => `<rect class="bar" x="${60 + i * 110}" y="${168 - h(ms)}" width="70" height="${h(ms)}" rx="4" fill="${i === 2 ? C.accent : '#55524c'}"/>
+      <text x="${95 + i * 110}" y="${160 - h(ms)}" text-anchor="middle" class="v">${ms} ms</text><text x="${95 + i * 110}" y="186" text-anchor="middle" class="k">${k}</text>`).join('')}`);
+  const q = gsap.utils.selector(el);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 2, paused: true });
+  tl.fromTo(q('.bar'), { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.8, stagger: 0.35, ease: 'power3.out' })
+    .to(q('.bar'), { scaleY: 0, duration: 0.4 }, '+=2.4');
+  return tl;
+}
+
+const BUILDERS = { shuttle, site, tabby, vision, tracker, jam, poshan, cluster, shell, mastermind, bellman };
 
 export function mountVisuals(root, { reduced }) {
   const io = new IntersectionObserver((entries) => {
