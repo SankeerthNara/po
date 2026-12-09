@@ -113,12 +113,18 @@ function intro() {
   const glitchAt = board.duration() + 0.35; // hold the finished board for a beat, then glitch it
   const at = glitchAt + 0.75; // the page starts to open once the glitch has played
   const loader = $('.loader');
+  // The bars must exist before the timeline is built: GSAP resolves a tween's targets when it is created.
+  loader.insertAdjacentHTML('beforeend', `<div class="bars">${'<i></i>'.repeat(matchMedia('(max-width: 700px)').matches ? 7 : 12)}</div>`);
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .set('.hero-card', { filter: 'brightness(0.1)', scale: 1.12 })
     .add(board, 0)
     .add(glitch(loader), glitchAt)
-    // Opening: the intro screen slides up off the top like a shutter, uncovering the site.
-    .to(loader, { yPercent: -100, duration: 1.1, ease: 'power4.inOut', onComplete: () => { html.classList.remove('loading'); loader.replaceChildren(); gsap.set(loader, { clearProps: 'all' }); } }, at)
+    // Opening: the black screen becomes vertical bars that rise off the top one after another, left to right,
+    // so the site shows through behind a climbing staircase edge.
+    .call(() => loader.classList.add('opening'), null, at)
+    .to('.loader .board, .loader .typed', { opacity: 0, y: -24, duration: 0.3, ease: 'power2.in' }, at)
+    .to('.loader .bars i', { yPercent: -100, duration: 0.75, ease: 'power3.inOut', stagger: 0.055,
+      onComplete: () => { html.classList.remove('loading'); loader.classList.remove('opening'); loader.replaceChildren(); } }, at + 0.05)
     .to('.hero-card', { filter: 'brightness(1)', scale: 1, duration: 1.8 }, at - 0.3)
     .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, at + 0.1)
     .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, at + 0.3)
