@@ -140,9 +140,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-right { position: relative; justify-self: center; width: min(100%, 36rem); }
 .hero-card { position: relative; aspect-ratio: 1 / 1.04; }
 .hero-portrait { position: absolute; bottom: 0; left: -6%; width: 112%; height: auto; max-width: none; }
-.notch { position: absolute; top: 0; right: 0; width: 4rem; height: 4rem; }
-.hero-side { position: absolute; left: -2.4rem; bottom: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.hero-side .round { width: 3.6rem; height: 3.6rem; }
 
 /* ---------- Marquee bands ---------- */
 .band { overflow: hidden; padding: 0.4rem 0 0.9rem; }
@@ -265,7 +262,8 @@ div.card-visual { cursor: auto; } /* no link: no "view" cursor */
 @media (max-width: 900px) {
   .nav nav, .nav-place .muted { display: none; }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-right { width: min(100% - 3.1rem, 30rem); margin-left: 2.5rem; }
+  .hero-right { width: min(100%, 30rem); }
+  .hero-card { overflow-x: clip; } /* the portrait is drawn 12% wider than its box; keep it inside the screen */
   .service { grid-template-columns: 1fr; align-content: center; }
   .svc-num { font-size: 8rem; }
   /* Still sticky on phones, but compact enough to fit the screen so the cards can stack. */

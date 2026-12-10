@@ -158,7 +158,6 @@ function intro() {
     .to('.hero-title .line > span', { '--mark': '100%', duration: 0.55, stagger: 0.35, ease: 'power2.inOut' }, at + 2.65)
     .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, at + 0.3)
     .from('.hero-intro, .chips li, .stats > div', { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, at + 0.45)
-    .from('.notch, .hero-side > *', { scale: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, at + 0.6)
     .call(() => rotator.play(), null, at + 3.55); // once the name's highlighter has finished
   // Portrait: dots switch on from the bottom up and dissolve into the photo, starting and finishing
   // with the name's decode (the second line, 0.5 + 1.8, ends before the first, 0.1 + 2.4).
