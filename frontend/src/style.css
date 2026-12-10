@@ -138,12 +138,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stats dd { margin-top: 0.4rem; margin-left: auto; max-width: 24ch; font-size: 0.82rem; line-height: 1.4; color: var(--grey); }
 
 .hero-right { position: relative; justify-self: center; width: min(100%, 36rem); }
-.hero-card { position: relative; aspect-ratio: 1 / 1.04; overflow: hidden; border-radius: 2.75rem; background: var(--yellow); }
+.hero-card { position: relative; aspect-ratio: 1 / 1.04; }
 .hero-portrait { position: absolute; bottom: 0; left: -6%; width: 112%; height: auto; max-width: none; }
-/* Cream borders make the buttons read as notches cut into the card. */
-.notch { position: absolute; top: -0.6rem; right: -0.6rem; border: 0.6rem solid var(--bg); width: 5.2rem; height: 5.2rem; }
+.notch { position: absolute; top: 0; right: 0; width: 4rem; height: 4rem; }
 .hero-side { position: absolute; left: -2.4rem; bottom: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.hero-side .round { width: 4.6rem; height: 4.6rem; border: 0.5rem solid var(--bg); }
+.hero-side .round { width: 3.6rem; height: 3.6rem; }
 
 /* ---------- Marquee bands ---------- */
 .band { overflow: hidden; padding: 0.4rem 0 0.9rem; }

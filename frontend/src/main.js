@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { mountVisuals } from './visuals.js';
+import { portraitFX } from './portrait-fx.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -124,7 +125,7 @@ function glitch(loader) {
   return tl;
 }
 
-// ---------- Intro: the board, then the portrait card brightens out of the black and the name slides up ----------
+// ---------- Intro: the board, then the portrait appears as a dot matrix and the name slides up ----------
 function intro() {
   html.classList.remove('js-pre');
   if (reduced) return;
@@ -140,8 +141,9 @@ function intro() {
   $$('.rotator > span').forEach((el, i) => rotator
     .fromTo(el, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power3.out' }, i * STEP)
     .to(el, { yPercent: -110, duration: 0.5, ease: 'power3.in' }, i * STEP + STEP - 0.5));
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .set('.hero-card', { filter: 'brightness(0.1)', scale: 1.12 })
+  const fx = portraitFX($('.hero-portrait'));
+  const NAME_DECODE = 2.4; // seconds for the first name line to decode; the portrait reveal takes the same time
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
     .add(board, 0)
     .add(glitch(loader), glitchAt)
     // Opening: the black screen becomes vertical bars that rise off the top one after another, left to right,
@@ -150,15 +152,18 @@ function intro() {
     .to('.loader .board, .loader .typed', { opacity: 0, y: -24, duration: 0.3, ease: 'power2.in' }, at)
     .to('.loader .bars i', { yPercent: -100, duration: 0.75, ease: 'power3.inOut', stagger: 0.055,
       onComplete: () => { html.classList.remove('loading'); loader.classList.remove('opening'); loader.replaceChildren(); } }, at + 0.05)
-    .to('.hero-card', { filter: 'brightness(1)', scale: 1, duration: 1.8 }, at - 0.3)
     .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, at + 0.1)
-    .add(scramble($$('.hero-title .line > span')[0], 2.4), at + 0.1)
+    .add(scramble($$('.hero-title .line > span')[0], NAME_DECODE), at + 0.1)
     .add(scramble($$('.hero-title .line > span')[1], 1.8), at + 0.5)
     .to('.hero-title .line > span', { '--mark': '100%', duration: 0.55, stagger: 0.35, ease: 'power2.inOut' }, at + 2.65)
     .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, at + 0.3)
     .from('.hero-intro, .chips li, .stats > div', { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, at + 0.45)
     .from('.notch, .hero-side > *', { scale: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, at + 0.6)
     .call(() => rotator.play(), null, at + 3.55); // once the name's highlighter has finished
+  // Portrait: dots switch on from the bottom up and dissolve into the photo, starting and finishing
+  // with the name's decode (the second line, 0.5 + 1.8, ends before the first, 0.1 + 2.4).
+  if (fx) tl.to(fx, { reveal: 1, duration: NAME_DECODE, ease: 'power2.inOut' }, at + 0.1);
+  else tl.from('.hero-portrait', { opacity: 0, duration: 1.2, ease: 'power2.out' }, at + 0.15);
   gsap.to('.hero-portrait', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(intro);
