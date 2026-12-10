@@ -57,6 +57,26 @@ if (!reduced) {
 
 // ---------- Opening: the name lands on a split-flap board, then "Student / Developer" is typed below ----------
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+// Scramble decode: the real letters lock in left to right behind a short run of dim symbols that keeps changing.
+const SYM = '%_=*[]{}?!^&<>/+-#0';
+function scramble(el, duration) {
+  const text = el.textContent, st = { p: 0 };
+  const sym = () => SYM[Math.floor(Math.random() * SYM.length)];
+  let shown = '', last = 0;
+  return gsap.to(st, { p: 1, duration, ease: 'none',
+    // Pin the width while scrambling: symbols are narrower or wider than the letters and would shake the layout.
+    onStart: () => { el.style.width = `${el.getBoundingClientRect().width}px`; el.style.textAlign = 'left'; el.style.whiteSpace = 'nowrap'; },
+    onComplete: () => { el.textContent = text; el.style.width = el.style.textAlign = el.style.whiteSpace = ''; },
+    onUpdate: () => {
+      const n = Math.floor(st.p * text.length), now = performance.now();
+      if (now - last < 80 && shown.startsWith(text.slice(0, n))) return; // symbols change ~12 times a second, not every frame
+      last = now;
+      const run = Math.min(4, text.length - n, 1 + Math.floor(st.p * 16)); // the run grows in from 1 symbol, then stays short
+      shown = text.slice(0, n);
+      el.innerHTML = `${shown}<i class="scr">${Array.from({ length: run }, sym).join('')}</i>`;
+    } });
+}
 function flapBoard(loader) {
   const rows = ['SANKEERTH', 'NARA'];
   loader.innerHTML = `<div class="board">${rows.map((w) => `<div class="board-row">${[...w].map((c) => `<span class="flap" data-c="${c}"><span class="t"></span><span class="b"></span><span class="ft"></span><span class="fb"></span></span>`).join('')}</div>`).join('')}</div><p class="typed"></p>`;
@@ -115,6 +135,11 @@ function intro() {
   const loader = $('.loader');
   // The bars must exist before the timeline is built: GSAP resolves a tween's targets when it is created.
   loader.insertAdjacentHTML('beforeend', `<div class="bars">${'<i></i>'.repeat(matchMedia('(max-width: 700px)').matches ? 7 : 12)}</div>`);
+  // Intro phrases rotate one at a time: each rises into the slot, holds, then leaves upward before the next comes in.
+  const STEP = 2.6, rotator = gsap.timeline({ repeat: -1, paused: true });
+  $$('.rotator > span').forEach((el, i) => rotator
+    .fromTo(el, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power3.out' }, i * STEP)
+    .to(el, { yPercent: -110, duration: 0.5, ease: 'power3.in' }, i * STEP + STEP - 0.5));
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .set('.hero-card', { filter: 'brightness(0.1)', scale: 1.12 })
     .add(board, 0)
@@ -127,21 +152,19 @@ function intro() {
       onComplete: () => { html.classList.remove('loading'); loader.classList.remove('opening'); loader.replaceChildren(); } }, at + 0.05)
     .to('.hero-card', { filter: 'brightness(1)', scale: 1, duration: 1.8 }, at - 0.3)
     .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, at + 0.1)
+    .add(scramble($$('.hero-title .line > span')[0], 2.4), at + 0.1)
+    .add(scramble($$('.hero-title .line > span')[1], 1.8), at + 0.5)
+    .to('.hero-title .line > span', { '--mark': '100%', duration: 0.55, stagger: 0.35, ease: 'power2.inOut' }, at + 2.65)
     .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, at + 0.3)
     .from('.hero-intro, .chips li, .stats > div', { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, at + 0.45)
-    .from('.notch, .hero-side > *', { scale: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, at + 0.6);
+    .from('.notch, .hero-side > *', { scale: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, at + 0.6)
+    .call(() => rotator.play(), null, at + 3.55); // once the name's highlighter has finished
   gsap.to('.hero-portrait', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(intro);
 
-// ---------- About: radiating capsules behind the portrait turn with scroll ----------
-const ring = $('.petal-ring');
-ring.innerHTML = `<defs><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e6e6e6"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient></defs>${Array.from(
-  { length: 16 },
-  (_, i) => `<rect x="70" y="-34" width="230" height="68" rx="34" fill="url(#cap)" transform="rotate(${i * 22.5})"/>`,
-).join('')}`;
+// ---------- About: the statement brightens word by word ----------
 if (!reduced) {
-  gsap.fromTo(ring, { rotate: -25, scale: 0.85 }, { rotate: 25, scale: 1, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo(splitWords($('.statement')), { opacity: 0.18 }, {
     opacity: 1, stagger: 0.1, ease: 'none',
     scrollTrigger: { trigger: '.statement', start: 'top 82%', end: 'bottom 55%', scrub: true },

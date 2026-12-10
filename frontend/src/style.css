@@ -111,9 +111,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.5rem, 4vh, 3rem) var(--pad) clamp(2rem, 5vh, 3.5rem); }
 .hero-left { display: flex; flex-direction: column; gap: 1.6rem; }
 .hero-title { font: 900 clamp(4rem, 10vw, 10rem)/0.84 var(--font); letter-spacing: -0.06em; text-align: right; }
-.hero-title .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.hero-title .line > span { display: block; }
+.hero-title .line { display: block; padding-bottom: 0.06em; clip-path: inset(-0.2em -1em 0 -1em); } /* clips only below (for the slide-up), so the highlighter ends can spill sideways */
+.hero-title .line > span { position: relative; display: inline-block; }
+/* Highlighter: a neon-green copy of the name in dark ink, masked to a tilted stroke with ragged ends and revealed left to right by --mark. */
+.hero-title .line > span::after { content: attr(data-text); position: absolute; inset: -0.12em -0.12em -0.06em -0.1em; padding: 0.12em 0.12em 0.06em 0.1em;
+  background: #c6ff3d; color: var(--ink); pointer-events: none; clip-path: inset(0 calc(100% - var(--mark, 0%)) 0 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2040%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M1.5%209%20L40%206.5%20L98.5%203%20L99.5%206%20L98.6%209%20L100%2013%20L98.8%2017%20L99.7%2022%20L98.6%2026%20L99.5%2031%20L98%2034%20L60%2035.5%20L2%2038.5%20L0.8%2035%20L1.6%2031%20L0%2026.5%20L1.3%2022%20L0.3%2017%20L1.4%2013%20L0.6%2010%20Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2040%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M1.5%209%20L40%206.5%20L98.5%203%20L99.5%206%20L98.6%209%20L100%2013%20L98.8%2017%20L99.7%2022%20L98.6%2026%20L99.5%2031%20L98%2034%20L60%2035.5%20L2%2038.5%20L0.8%2035%20L1.6%2031%20L0%2026.5%20L1.3%2022%20L0.3%2017%20L1.4%2013%20L0.6%2010%20Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 .hero-intro { max-width: 30ch; margin-left: auto; text-align: right; font-size: 0.98rem; line-height: 1.45; }
+/* Rotating phrases: stacked in one grid cell (sized by the longest), each slides up through a clipped slot. Screen readers get the full sentence. */
+.intro-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-intro:has(.rotator) { max-width: none; }
+.rotator { display: grid; overflow: hidden; padding: 0.08em 0; font: 800 clamp(1.6rem, 3.4vw, 3.3rem)/1.05 var(--font); letter-spacing: -0.035em; color: #2448ff; }
+[data-theme='dark'] .rotator { color: #7b93ff; } /* lighter blue keeps contrast on the dark page */
+.rotator > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: flex-end; } /* every phrase fills the slot, so sliding by its own height always clears it */
+.rotator > span { transform: translateY(110%); } /* hidden until the intro brings each one in */
+@media (prefers-reduced-motion: reduce) { .rotator { display: none; } .intro-full { position: static; width: auto; height: auto; clip-path: none; white-space: normal; } }
 .chips { display: flex; align-items: center; }
 .chips::after { content: ''; flex: 1; margin-left: 1rem; border-top: 1px solid var(--line); }
 .chips li + li { margin-left: -0.55rem; }
@@ -130,10 +142,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Cream borders make the buttons read as notches cut into the card. */
 .notch { position: absolute; top: -0.6rem; right: -0.6rem; border: 0.6rem solid var(--bg); width: 5.2rem; height: 5.2rem; }
 .hero-side { position: absolute; left: -2.4rem; bottom: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.thumb { display: block; width: 4.6rem; height: 4.6rem; border: 0.5rem solid var(--bg); border-radius: 50%; overflow: hidden; background: var(--yellow); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
-.thumb.t2 { background: var(--muted-bg); }
-.thumb.t2 img { filter: grayscale(1); }
 .hero-side .round { width: 4.6rem; height: 4.6rem; border: 0.5rem solid var(--bg); }
 
 /* ---------- Marquee bands ---------- */
@@ -150,10 +158,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tick { position: absolute; top: 34%; width: 1.5px; height: 7rem; background: var(--paper); }
 .tick::after { content: ''; position: absolute; top: 60%; left: -0.9rem; width: 1.9rem; height: 1.5px; background: var(--paper); }
 .t-l { left: calc(var(--pad) + 1.2rem); } .t-r { right: calc(var(--pad) + 1.2rem); }
-.petals { position: relative; width: min(36rem, 86vw); aspect-ratio: 1; margin: 0 auto clamp(2.5rem, 6vh, 4rem); }
-.petal-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.petals img { position: absolute; bottom: 0; left: 50%; width: 74%; height: auto; translate: -50% 0; filter: grayscale(1) contrast(1.08);
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
 .about .label { margin-bottom: 1.5rem; }
 .statement { max-width: 23ch; margin: 0 auto; font: 600 clamp(1.8rem, 3.8vw, 3.4rem)/1.12 var(--font); letter-spacing: -0.035em; }
 .statement mark { background: none; color: var(--yellow); }
@@ -341,3 +345,6 @@ div.card-visual { cursor: auto; } /* no link: no "view" cursor */
 .page-404 { min-height: 100svh; align-content: center; }
 .page-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .page .page-links a { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .hero-title .line > span { --mark: 100%; } }
+.hero-title .scr { font-style: normal; color: #5d8a00; opacity: 0.75; }
+[data-theme='dark'] .hero-title .scr { color: #c6ff3d; opacity: 0.6; } /* neon only reads on the dark page */
