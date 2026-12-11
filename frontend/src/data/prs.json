@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "total": 39,
   "repos": [
     {
@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 91956,
+      "stars": 91978,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -24,7 +24,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16223,
+      "stars": 16228,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -82,7 +82,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12543,
+      "stars": 12546,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -99,7 +99,7 @@
       "owner": "microsoft",
       "name": "aspire",
       "url": "https://github.com/microsoft/aspire",
-      "stars": 6485,
+      "stars": 6488,
       "language": "C#",
       "description": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
       "prs": [
@@ -146,7 +146,7 @@
       "owner": "microsoft",
       "name": "hve-core",
       "url": "https://github.com/microsoft/hve-core",
-      "stars": 1669,
+      "stars": 1673,
       "language": "PowerShell",
       "description": "A refined collection of Hypervelocity Engineering components (instructions, prompts, agents, and skills) to start your project off right, or upgrade your existing projects to get the most out of GitHub Copilot",
       "prs": [
@@ -163,7 +163,7 @@
       "owner": "google",
       "name": "xrblocks",
       "url": "https://github.com/google/xrblocks",
-      "stars": 539,
+      "stars": 541,
       "language": "TypeScript",
       "description": "XR Blocks is a lightweight WebXR + AI library for rapidly prototyping advanced AI + XR experiences.",
       "prs": [
@@ -210,11 +210,28 @@
       ]
     },
     {
+      "full": "OpenRailAssociation/netzgrafik-editor-frontend",
+      "owner": "OpenRailAssociation",
+      "name": "netzgrafik-editor-frontend",
+      "url": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend",
+      "stars": 92,
+      "language": "TypeScript",
+      "description": "The Netzgrafik-Editor is a powerful software that enables the creation, modification, and analysis of regular-interval timetable.  ",
+      "prs": [
+        {
+          "number": 1239,
+          "title": "Show language selector in standalone mode",
+          "url": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/pull/1239",
+          "merged": "2026-08-18"
+        }
+      ]
+    },
+    {
       "full": "7-Blocks/Kepler",
       "owner": "7-Blocks",
       "name": "Kepler",
       "url": "https://github.com/7-Blocks/Kepler",
-      "stars": 93,
+      "stars": 92,
       "language": "TypeScript",
       "description": "Kepler is an AI-powered Orbital Intelligence Platform designed to monitor satellites, track space debris, predict collision risks, and generate autonomous avoidance recommendations.",
       "prs": [
@@ -235,23 +252,6 @@
           "title": "feat: add custom 404 not found page",
           "url": "https://github.com/7-Blocks/Kepler/pull/47",
           "merged": "2026-07-16"
-        }
-      ]
-    },
-    {
-      "full": "OpenRailAssociation/netzgrafik-editor-frontend",
-      "owner": "OpenRailAssociation",
-      "name": "netzgrafik-editor-frontend",
-      "url": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend",
-      "stars": 92,
-      "language": "TypeScript",
-      "description": "The Netzgrafik-Editor is a powerful software that enables the creation, modification, and analysis of regular-interval timetable.  ",
-      "prs": [
-        {
-          "number": 1239,
-          "title": "Show language selector in standalone mode",
-          "url": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/pull/1239",
-          "merged": "2026-08-18"
         }
       ]
     },
