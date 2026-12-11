@@ -1,16 +1,22 @@
 {
   "updated": "2026-12-11",
-  "total": 39,
+  "total": 41,
   "repos": [
     {
       "full": "opencv/opencv",
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 91978,
+      "stars": 91987,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
+        {
+          "number": 31490,
+          "title": "dnn: use the values of the ONNX MaxUnpool output_shape input",
+          "url": "https://github.com/opencv/opencv/pull/31490",
+          "merged": "2026-12-11"
+        },
         {
           "number": 30722,
           "title": "doc: depth map tutorial: compare StereoBM and StereoSGBM, convert disparity to depth",
@@ -24,7 +30,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16228,
+      "stars": 16232,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -82,7 +88,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12546,
+      "stars": 12544,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -99,7 +105,7 @@
       "owner": "microsoft",
       "name": "aspire",
       "url": "https://github.com/microsoft/aspire",
-      "stars": 6488,
+      "stars": 6490,
       "language": "C#",
       "description": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
       "prs": [
@@ -146,7 +152,7 @@
       "owner": "microsoft",
       "name": "hve-core",
       "url": "https://github.com/microsoft/hve-core",
-      "stars": 1673,
+      "stars": 1676,
       "language": "PowerShell",
       "description": "A refined collection of Hypervelocity Engineering components (instructions, prompts, agents, and skills) to start your project off right, or upgrade your existing projects to get the most out of GitHub Copilot",
       "prs": [
@@ -155,6 +161,23 @@
           "title": "docs: fix stale marketplace locator description in ai-artifacts-commo…",
           "url": "https://github.com/microsoft/hve-core/pull/2777",
           "merged": "2026-08-27"
+        }
+      ]
+    },
+    {
+      "full": "opencv/opencv_extra",
+      "owner": "opencv",
+      "name": "opencv_extra",
+      "url": "https://github.com/opencv/opencv_extra",
+      "stars": 979,
+      "language": null,
+      "description": "OpenCV extra data",
+      "prs": [
+        {
+          "number": 1502,
+          "title": "dnn: update test_maxunpool_export_with_output_shape indices to match ONNX",
+          "url": "https://github.com/opencv/opencv_extra/pull/1502",
+          "merged": "2026-12-11"
         }
       ]
     },
@@ -197,7 +220,7 @@
       "owner": "gazebosim",
       "name": "gz-physics",
       "url": "https://github.com/gazebosim/gz-physics",
-      "stars": 95,
+      "stars": 96,
       "language": "C++",
       "description": "Abstract physics interface designed to support simulation and rapid development of robot applications.",
       "prs": [
