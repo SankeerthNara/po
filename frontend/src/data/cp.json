@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "leetcode": {
     "handle": "Sankeerth_Nara",
-    "solved": 233,
+    "solved": 234,
     "easy": 73,
-    "medium": 147,
+    "medium": 148,
     "hard": 13,
-    "activeDays": 53
+    "activeDays": 54
   },
   "codeforces": {
     "handle": "Sankeerth_Nara",
-    "rating": 1122,
-    "maxRating": 1122,
-    "rank": "newbie",
+    "rating": 1261,
+    "maxRating": 1261,
+    "rank": "pupil",
     "solved": 48,
-    "contests": 3,
+    "contests": 4,
     "history": [
       {
         "date": "2025-09-13",
@@ -27,6 +27,10 @@
       {
         "date": "2026-09-13",
         "rating": 1122
+      },
+      {
+        "date": "2026-12-11",
+        "rating": 1261
       }
     ]
   }
