@@ -314,21 +314,24 @@ form?.addEventListener('submit', async (e) => {
   }
 });
 
-// ---------- Resume: the drop falls to the centre, splashes, and spreads into an in-page preview ----------
+// ---------- Resume: a yellow drop leaves the button, splashes in the centre and stretches into a pop-up preview ----------
 {
   const sheet = $('.resume-sheet');
+  const card = $('.resume-card', sheet), ink = $('.resume-ink', sheet), dim = $('.resume-dim', sheet);
   const img = $('.resume-paper', sheet);
   const parts = $$('.resume-paper, .resume-bar, .resume-close', sheet);
+  const D = 48; // drop diameter
   const load = () => { if (!img.getAttribute('src')) img.src = img.dataset.src; };
-  const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const reach = () => Math.hypot(innerWidth, innerHeight) / 2 + 24; // radius that covers the whole screen
-  const spawn = (cls, [x, y]) => {
+  // Offset of an element's centre from the screen centre (the card is centred, so this is where the drop starts).
+  const offset = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 }; };
+  const blob = (cls, size) => {
     const d = document.createElement('div');
     d.className = cls;
-    document.body.append(d);
-    gsap.set(d, { x, y, xPercent: -50, yPercent: -50 });
+    if (size) d.style.width = d.style.height = `${size}px`;
+    sheet.append(d);
     return d;
   };
+  const morphProps = 'width,height,borderRadius,x,y,scale,scaleX,scaleY,opacity';
   let from = null, busy = false;
 
   function open(trigger) {
@@ -336,51 +339,64 @@ form?.addEventListener('submit', async (e) => {
     from = trigger;
     load();
     lenis?.stop();
-    if (reduced) return sheet.showModal();
+    sheet.showModal();
+    if (reduced) return;
     busy = true;
-    const c = [innerWidth / 2, innerHeight / 2];
-    const drop = spawn('drop-fly', mid(trigger));
-    gsap.timeline({ onComplete: () => { busy = false; gsap.set(sheet, { clearProps: 'clipPath' }); } })
-      .to(trigger, { scale: 0.8, duration: 0.12, ease: 'power2.out' })
-      .set(trigger, { opacity: 0, scale: 1 })
-      .fromTo(drop, { scale: 0.5 }, { scale: 1, duration: 0.2, ease: 'back.out(3)' }, '<')
-      // Falls in an arc: sideways steadily, downward with gravity, stretched while moving.
-      .to(drop, { x: c[0], duration: 0.6, ease: 'power1.inOut' })
-      .to(drop, { y: c[1], scaleX: 0.82, scaleY: 1.22, duration: 0.6, ease: 'power2.in' }, '<')
-      .to(drop, { scaleX: 1.45, scaleY: 0.62, duration: 0.1, ease: 'power2.out' })
-      .add(() => [0, 0.14, 0.28].forEach((delay) => {
-        const r = spawn('drop-ripple', c);
-        gsap.to(r, { scale: 8, opacity: 0, delay, duration: 1, ease: 'power2.out', onComplete: () => r.remove() });
-      }))
-      .to(drop, { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.35)' })
-      .add(() => { gsap.set(sheet, { clipPath: 'circle(24px at 50% 50%)' }); gsap.set(parts, { opacity: 0, y: 40 }); sheet.showModal(); }, '-=0.2')
-      .to(sheet, { clipPath: () => `circle(${reach()}px at 50% 50%)`, duration: 0.8, ease: 'power3.inOut' })
-      .add(() => drop.remove(), '<0.1')
-      .to(parts, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '-=0.35');
+    const { width: W, height: H } = card.getBoundingClientRect();
+    const start = offset(trigger);
+    // Two smaller droplets trail the main one, so it moves like liquid rather than a ball.
+    const trail = [24, 15].map((s) => blob('resume-drop', s));
+    gsap.set([card, ...trail], { ...start });
+    gsap.set(card, { width: D, height: D, borderRadius: D / 2, scale: 0.3 });
+    gsap.set(ink, { opacity: 1 });
+    gsap.set(parts, { opacity: 0, y: 24 });
+    gsap.set(dim, { opacity: 0 });
+    gsap.timeline({ onComplete: () => { trail.forEach((t) => t.remove()); gsap.set(card, { clearProps: morphProps }); busy = false; } })
+      .to(trigger, { scale: 0.85, opacity: 0, duration: 0.2, ease: 'power2.out' }, 0)
+      .to(dim, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 0)
+      .to(card, { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 0)
+      .fromTo(trail, { scale: 0 }, { scale: 1, duration: 0.25, stagger: 0.05 }, 0.05)
+      // Arc to the centre: sideways steadily, downward with gravity, stretched along the fall.
+      .to([card, ...trail], { x: 0, duration: 0.6, ease: 'power1.inOut', stagger: 0.07 }, 0.1)
+      .to([card, ...trail], { y: 0, duration: 0.6, ease: 'power2.in', stagger: 0.07 }, 0.1)
+      .to(card, { scaleX: 0.84, scaleY: 1.18, duration: 0.45, ease: 'power1.in' }, 0.25)
+      // Splash: squash, ripples, the trailing droplets merge in.
+      .to(card, { scaleX: 1.4, scaleY: 0.68, duration: 0.1, ease: 'power2.out' }, 0.7)
+      .to(trail, { scale: 0, duration: 0.18, stagger: 0.07, ease: 'power2.in' }, 0.72)
+      .add(() => [0, 0.12, 0.24].forEach((delay) => {
+        const r = blob('resume-ripple');
+        gsap.fromTo(r, { scale: 1, opacity: 0.9 }, { scale: 9, opacity: 0, delay, duration: 1.1, ease: 'power2.out', onComplete: () => r.remove() });
+      }), 0.72)
+      // Stretch into the card with a soft wobble, then the yellow drains away and the content rises in.
+      .to(card, { width: W, height: H, borderRadius: 20, scaleX: 1, scaleY: 1, duration: 1.1, ease: 'elastic.out(1, 0.7)' }, 0.8)
+      .to(ink, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 1.0)
+      .to(parts, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, 1.1);
   }
 
   function close() {
     if (busy || !sheet.open) return;
-    const done = () => { lenis?.start(); gsap.set(from, { clearProps: 'opacity,scale' }); busy = false; };
-    if (reduced) { sheet.close(); return done(); }
+    const finish = () => {
+      sheet.close();
+      gsap.set(card, { clearProps: morphProps });
+      gsap.set([ink, dim, ...parts], { clearProps: 'opacity,transform' });
+      gsap.fromTo(from, { opacity: 1, scale: 1.25 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)', clearProps: 'scale,opacity' });
+      lenis?.start();
+      busy = false;
+    };
+    if (reduced) return finish();
     busy = true;
-    const c = [innerWidth / 2, innerHeight / 2];
-    gsap.timeline()
-      .to(parts, { opacity: 0, y: 24, duration: 0.25, stagger: 0.04, ease: 'power2.in' })
-      .fromTo(sheet, { clipPath: `circle(${reach()}px at 50% 50%)` }, { clipPath: 'circle(24px at 50% 50%)', duration: 0.6, ease: 'power3.inOut' })
-      .add(() => {
-        const drop = spawn('drop-fly', c);
-        sheet.close();
-        gsap.set(sheet, { clearProps: 'clipPath' });
-        gsap.set(parts, { clearProps: 'opacity,transform' });
-        const [x, y] = mid(from);
-        // Rises back into the link and is absorbed.
-        gsap.timeline({ onComplete: () => { drop.remove(); done(); } })
-          .to(drop, { x, duration: 0.55, ease: 'power1.inOut' })
-          .to(drop, { y, scaleX: 0.85, scaleY: 1.15, duration: 0.55, ease: 'power2.out' }, '<')
-          .to(drop, { scale: 0.3, opacity: 0, duration: 0.15 })
-          .fromTo(from, { opacity: 1, scale: 1.2 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' }, '<');
-      });
+    const end = offset(from);
+    const { width: W, height: H } = card.getBoundingClientRect();
+    gsap.set(card, { width: W, height: H });
+    gsap.timeline({ onComplete: finish })
+      .to(parts, { opacity: 0, y: 16, duration: 0.2, stagger: 0.03, ease: 'power2.in' })
+      .to(ink, { opacity: 1, duration: 0.3 }, '<0.05')
+      // Gathers back into a drop, wobbling as it shrinks, then rises into the button.
+      .to(card, { width: D, height: D, borderRadius: D / 2, duration: 0.55, ease: 'back.in(1.4)' }, '-=0.1')
+      .to(card, { x: end.x, duration: 0.55, ease: 'power1.inOut' })
+      .to(card, { y: end.y, scaleX: 0.86, scaleY: 1.16, duration: 0.55, ease: 'power2.out' }, '<')
+      .to(dim, { opacity: 0, duration: 0.6, ease: 'power1.in' }, '<')
+      .to(card, { scale: 0.3, opacity: 0, duration: 0.15 });
   }
 
   $$('[data-resume]').forEach((a) => {
@@ -392,6 +408,6 @@ form?.addEventListener('submit', async (e) => {
     });
   });
   $('.resume-close', sheet).addEventListener('click', close);
+  dim.addEventListener('click', close);
   sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc
-  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.classList.contains('resume-scroll')) close(); });
 }
