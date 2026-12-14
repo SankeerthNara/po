@@ -317,13 +317,17 @@ form?.addEventListener('submit', async (e) => {
 // ---------- Resume: a yellow drop leaves the button, splashes in the centre and stretches into a pop-up preview ----------
 {
   const sheet = $('.resume-sheet');
-  const card = $('.resume-card', sheet), ink = $('.resume-ink', sheet), dim = $('.resume-dim', sheet);
+  const card = $('.resume-card', sheet), ink = $('.resume-ink', sheet), dim = $('.resume-dim', sheet), label = $('.resume-label', sheet);
   const img = $('.resume-paper', sheet);
   const parts = $$('.resume-paper, .resume-bar, .resume-close', sheet);
   const D = 48; // drop diameter
   const load = () => { if (!img.getAttribute('src')) img.src = img.dataset.src; };
   // Offset of an element's centre from the screen centre (the card is centred, so this is where the drop starts).
-  const offset = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 }; };
+  // Measured against the open dialog, not innerWidth, which includes the scrollbar.
+  const offset = (el) => {
+    const r = el.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - (s.left + s.width / 2), y: r.top + r.height / 2 - (s.top + s.height / 2) };
+  };
   const blob = (cls, size) => {
     const d = document.createElement('div');
     d.className = cls;
@@ -343,60 +347,79 @@ form?.addEventListener('submit', async (e) => {
     if (reduced) return;
     busy = true;
     const { width: W, height: H } = card.getBoundingClientRect();
+    const b = trigger.getBoundingClientRect();
     const start = offset(trigger);
     // Two smaller droplets trail the main one, so it moves like liquid rather than a ball.
     const trail = [24, 15].map((s) => blob('resume-drop', s));
     gsap.set([card, ...trail], { ...start });
-    gsap.set(card, { width: D, height: D, borderRadius: D / 2, scale: 0.3 });
+    gsap.set(trail, { scale: 0 });
+    // The card starts as an exact copy of the button, so the button itself seems to turn into the drop.
+    gsap.set(card, { width: b.width, height: b.height, borderRadius: b.height / 2 });
     gsap.set(ink, { opacity: 1 });
+    gsap.set(label, { opacity: 1 });
+    gsap.set(trigger, { opacity: 0 });
     gsap.set(parts, { opacity: 0, y: 24 });
     gsap.set(dim, { opacity: 0 });
-    gsap.timeline({ onComplete: () => { trail.forEach((t) => t.remove()); gsap.set(card, { clearProps: morphProps }); busy = false; } })
-      .to(trigger, { scale: 0.85, opacity: 0, duration: 0.2, ease: 'power2.out' }, 0)
-      .to(dim, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 0)
-      .to(card, { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 0)
-      .fromTo(trail, { scale: 0 }, { scale: 1, duration: 0.25, stagger: 0.05 }, 0.05)
-      // Arc to the centre: sideways steadily, downward with gravity, stretched along the fall.
-      .to([card, ...trail], { x: 0, duration: 0.6, ease: 'power1.inOut', stagger: 0.07 }, 0.1)
-      .to([card, ...trail], { y: 0, duration: 0.6, ease: 'power2.in', stagger: 0.07 }, 0.1)
-      .to(card, { scaleX: 0.84, scaleY: 1.18, duration: 0.45, ease: 'power1.in' }, 0.25)
+    const t = 0.25; // when the flight starts
+    gsap.timeline({ onComplete: () => { trail.forEach((d) => d.remove()); gsap.set(card, { clearProps: morphProps }); busy = false; } })
+      .to(label, { opacity: 0, duration: 0.18, ease: 'power1.out' }, 0)
+      .to(card, { width: D, height: D, borderRadius: D / 2, duration: 0.4, ease: 'power2.inOut' }, 0)
+      .to(dim, { opacity: 1, duration: 0.8, ease: 'power1.inOut' }, 0.05)
+      .to(trail, { scale: 1, duration: 0.35, stagger: 0.06, ease: 'power2.out' }, t - 0.05)
+      // Arc to the centre: sideways smoothly, downward with gravity, stretching gradually along the fall.
+      .to([card, ...trail], { x: 0, duration: 0.7, ease: 'sine.inOut', stagger: 0.07 }, t)
+      .to([card, ...trail], { y: 0, duration: 0.7, ease: 'power2.in', stagger: 0.07 }, t)
+      .to(card, { scaleX: 0.86, scaleY: 1.16, duration: 0.55, ease: 'sine.in' }, t + 0.15)
       // Splash: squash, ripples, the trailing droplets merge in.
-      .to(card, { scaleX: 1.4, scaleY: 0.68, duration: 0.1, ease: 'power2.out' }, 0.7)
-      .to(trail, { scale: 0, duration: 0.18, stagger: 0.07, ease: 'power2.in' }, 0.72)
+      .to(card, { scaleX: 1.4, scaleY: 0.68, duration: 0.1, ease: 'power2.out' }, t + 0.7)
+      .to(trail, { scale: 0, duration: 0.18, stagger: 0.07, ease: 'power2.in' }, t + 0.72)
       .add(() => [0, 0.12, 0.24].forEach((delay) => {
         const r = blob('resume-ripple');
         gsap.fromTo(r, { scale: 1, opacity: 0.9 }, { scale: 9, opacity: 0, delay, duration: 1.1, ease: 'power2.out', onComplete: () => r.remove() });
-      }), 0.72)
+      }), t + 0.72)
       // Stretch into the card with a soft wobble, then the yellow drains away and the content rises in.
-      .to(card, { width: W, height: H, borderRadius: 20, scaleX: 1, scaleY: 1, duration: 1.1, ease: 'elastic.out(1, 0.7)' }, 0.8)
-      .to(ink, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 1.0)
-      .to(parts, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, 1.1);
+      .to(card, { width: W, height: H, borderRadius: 20, scaleX: 1, scaleY: 1, duration: 1.1, ease: 'elastic.out(1, 0.7)' }, t + 0.8)
+      .to(ink, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, t + 1.0)
+      .to(parts, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, t + 1.1);
   }
 
   function close() {
     if (busy || !sheet.open) return;
+    let trail = [];
     const finish = () => {
+      // The drop has become an exact copy of the button: swap them in the same frame.
+      gsap.set(from, { clearProps: 'opacity,scale' });
       sheet.close();
+      trail.forEach((d) => d.remove());
       gsap.set(card, { clearProps: morphProps });
-      gsap.set([ink, dim, ...parts], { clearProps: 'opacity,transform' });
-      gsap.fromTo(from, { opacity: 1, scale: 1.25 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)', clearProps: 'scale,opacity' });
+      gsap.set([ink, dim, label, ...parts], { clearProps: 'opacity,transform' });
       lenis?.start();
       busy = false;
     };
     if (reduced) return finish();
     busy = true;
     const end = offset(from);
+    const b = from.getBoundingClientRect();
     const { width: W, height: H } = card.getBoundingClientRect();
     gsap.set(card, { width: W, height: H });
+    trail = [24, 15].map((s) => blob('resume-drop', s));
+    gsap.set(trail, { x: 0, y: 0, scale: 0 });
+    const t = 0.75; // when the flight starts
     gsap.timeline({ onComplete: finish })
-      .to(parts, { opacity: 0, y: 16, duration: 0.2, stagger: 0.03, ease: 'power2.in' })
-      .to(ink, { opacity: 1, duration: 0.3 }, '<0.05')
-      // Gathers back into a drop, wobbling as it shrinks, then rises into the button.
-      .to(card, { width: D, height: D, borderRadius: D / 2, duration: 0.55, ease: 'back.in(1.4)' }, '-=0.1')
-      .to(card, { x: end.x, duration: 0.55, ease: 'power1.inOut' })
-      .to(card, { y: end.y, scaleX: 0.86, scaleY: 1.16, duration: 0.55, ease: 'power2.out' }, '<')
-      .to(dim, { opacity: 0, duration: 0.6, ease: 'power1.in' }, '<')
-      .to(card, { scale: 0.3, opacity: 0, duration: 0.15 });
+      .to(parts, { opacity: 0, y: 16, duration: 0.2, stagger: 0.03, ease: 'power2.in' }, 0)
+      .to(ink, { opacity: 1, duration: 0.3 }, 0.05)
+      // Gathers back into a drop, then glides up to the button with droplets following.
+      .to(card, { width: D, height: D, borderRadius: D / 2, duration: 0.55, ease: 'power3.inOut' }, 0.2)
+      .to(trail, { scale: 1, duration: 0.3, stagger: 0.06, ease: 'power2.out' }, t - 0.1)
+      .to([card, ...trail], { x: end.x, duration: 0.75, ease: 'sine.inOut', stagger: 0.07 }, t)
+      .to([card, ...trail], { y: end.y, duration: 0.75, ease: 'power2.inOut', stagger: 0.07 }, t)
+      .to(card, { scaleX: 0.88, scaleY: 1.12, duration: 0.35, ease: 'sine.out' }, t)
+      .to(card, { scaleX: 1, scaleY: 1, duration: 0.4, ease: 'sine.inOut' }, t + 0.35)
+      .to(dim, { opacity: 0, duration: 0.8, ease: 'power1.inOut' }, t - 0.1)
+      .to(trail, { scale: 0, duration: 0.2, stagger: 0.06, ease: 'power2.in' }, t + 0.65)
+      // Lands and reshapes into the button, label fading back in.
+      .to(card, { width: b.width, height: b.height, borderRadius: b.height / 2, duration: 0.4, ease: 'power2.out' }, t + 0.7)
+      .to(label, { opacity: 1, duration: 0.25, ease: 'power1.in' }, t + 0.85);
   }
 
   $$('[data-resume]').forEach((a) => {

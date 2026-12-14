@@ -113,6 +113,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.7);
 }
 .resume-ink { position: absolute; inset: 0; z-index: 2; background: var(--yellow); opacity: 0; pointer-events: none; }
+.resume-ink { display: grid; place-items: center; }
+.resume-label { font: 600 0.88rem var(--font); color: var(--ink); white-space: nowrap; opacity: 0; }
 .resume-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1rem 0; }
 .resume-paper { width: 100%; height: auto; border-radius: 0.5rem; background: #fff; box-shadow: 0 1px 0 var(--line), 0 12px 30px -16px rgb(0 0 0 / 0.4); }
 .resume-close { position: absolute; top: 1.5rem; right: 1.5rem; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ink); color: var(--paper); transition: background 0.3s, color 0.3s, scale 0.3s var(--ease); }
