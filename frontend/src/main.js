@@ -313,3 +313,85 @@ form?.addEventListener('submit', async (e) => {
     btn.disabled = false;
   }
 });
+
+// ---------- Resume: the drop falls to the centre, splashes, and spreads into an in-page preview ----------
+{
+  const sheet = $('.resume-sheet');
+  const img = $('.resume-paper', sheet);
+  const parts = $$('.resume-paper, .resume-bar, .resume-close', sheet);
+  const load = () => { if (!img.getAttribute('src')) img.src = img.dataset.src; };
+  const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const reach = () => Math.hypot(innerWidth, innerHeight) / 2 + 24; // radius that covers the whole screen
+  const spawn = (cls, [x, y]) => {
+    const d = document.createElement('div');
+    d.className = cls;
+    document.body.append(d);
+    gsap.set(d, { x, y, xPercent: -50, yPercent: -50 });
+    return d;
+  };
+  let from = null, busy = false;
+
+  function open(trigger) {
+    if (busy || sheet.open) return;
+    from = trigger;
+    load();
+    lenis?.stop();
+    if (reduced) return sheet.showModal();
+    busy = true;
+    const c = [innerWidth / 2, innerHeight / 2];
+    const drop = spawn('drop-fly', mid(trigger));
+    gsap.timeline({ onComplete: () => { busy = false; gsap.set(sheet, { clearProps: 'clipPath' }); } })
+      .to(trigger, { scale: 0.8, duration: 0.12, ease: 'power2.out' })
+      .set(trigger, { opacity: 0, scale: 1 })
+      .fromTo(drop, { scale: 0.5 }, { scale: 1, duration: 0.2, ease: 'back.out(3)' }, '<')
+      // Falls in an arc: sideways steadily, downward with gravity, stretched while moving.
+      .to(drop, { x: c[0], duration: 0.6, ease: 'power1.inOut' })
+      .to(drop, { y: c[1], scaleX: 0.82, scaleY: 1.22, duration: 0.6, ease: 'power2.in' }, '<')
+      .to(drop, { scaleX: 1.45, scaleY: 0.62, duration: 0.1, ease: 'power2.out' })
+      .add(() => [0, 0.14, 0.28].forEach((delay) => {
+        const r = spawn('drop-ripple', c);
+        gsap.to(r, { scale: 8, opacity: 0, delay, duration: 1, ease: 'power2.out', onComplete: () => r.remove() });
+      }))
+      .to(drop, { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.35)' })
+      .add(() => { gsap.set(sheet, { clipPath: 'circle(24px at 50% 50%)' }); gsap.set(parts, { opacity: 0, y: 40 }); sheet.showModal(); }, '-=0.2')
+      .to(sheet, { clipPath: () => `circle(${reach()}px at 50% 50%)`, duration: 0.8, ease: 'power3.inOut' })
+      .add(() => drop.remove(), '<0.1')
+      .to(parts, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '-=0.35');
+  }
+
+  function close() {
+    if (busy || !sheet.open) return;
+    const done = () => { lenis?.start(); gsap.set(from, { clearProps: 'opacity,scale' }); busy = false; };
+    if (reduced) { sheet.close(); return done(); }
+    busy = true;
+    const c = [innerWidth / 2, innerHeight / 2];
+    gsap.timeline()
+      .to(parts, { opacity: 0, y: 24, duration: 0.25, stagger: 0.04, ease: 'power2.in' })
+      .fromTo(sheet, { clipPath: `circle(${reach()}px at 50% 50%)` }, { clipPath: 'circle(24px at 50% 50%)', duration: 0.6, ease: 'power3.inOut' })
+      .add(() => {
+        const drop = spawn('drop-fly', c);
+        sheet.close();
+        gsap.set(sheet, { clearProps: 'clipPath' });
+        gsap.set(parts, { clearProps: 'opacity,transform' });
+        const [x, y] = mid(from);
+        // Rises back into the link and is absorbed.
+        gsap.timeline({ onComplete: () => { drop.remove(); done(); } })
+          .to(drop, { x, duration: 0.55, ease: 'power1.inOut' })
+          .to(drop, { y, scaleX: 0.85, scaleY: 1.15, duration: 0.55, ease: 'power2.out' }, '<')
+          .to(drop, { scale: 0.3, opacity: 0, duration: 0.15 })
+          .fromTo(from, { opacity: 1, scale: 1.2 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' }, '<');
+      });
+  }
+
+  $$('[data-resume]').forEach((a) => {
+    a.addEventListener('pointerenter', load, { once: true });
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // keep "open in new tab" shortcuts
+      e.preventDefault();
+      open(a);
+    });
+  });
+  $('.resume-close', sheet).addEventListener('click', close);
+  sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.classList.contains('resume-scroll')) close(); });
+}
