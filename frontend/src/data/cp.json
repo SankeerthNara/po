@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "leetcode": {
     "handle": "Sankeerth_Nara",
-    "solved": 238,
+    "solved": 240,
     "easy": 74,
-    "medium": 148,
-    "hard": 16,
+    "medium": 149,
+    "hard": 17,
     "activeDays": 56
   },
   "codeforces": {
@@ -13,7 +13,7 @@
     "rating": 1261,
     "maxRating": 1261,
     "rank": "pupil",
-    "solved": 48,
+    "solved": 51,
     "contests": 4,
     "history": [
       {
