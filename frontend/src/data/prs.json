@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "total": 41,
   "repos": [
     {
@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 92098,
+      "stars": 92101,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -30,7 +30,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16290,
+      "stars": 16291,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -220,7 +220,7 @@
       "owner": "gazebosim",
       "name": "gz-physics",
       "url": "https://github.com/gazebosim/gz-physics",
-      "stars": 96,
+      "stars": 97,
       "language": "C++",
       "description": "Abstract physics interface designed to support simulation and rapid development of robot applications.",
       "prs": [
