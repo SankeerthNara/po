@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "total": 41,
   "repos": [
     {
@@ -30,7 +30,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16295,
+      "stars": 16296,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
