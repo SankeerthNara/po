@@ -53,7 +53,7 @@
       "owner": "mozilla-mobile",
       "name": "firefox-ios",
       "url": "https://github.com/mozilla-mobile/firefox-ios",
-      "stars": 13091,
+      "stars": 13092,
       "language": "Swift",
       "description": "Firefox for iOS",
       "prs": [
@@ -105,7 +105,7 @@
       "owner": "microsoft",
       "name": "aspire",
       "url": "https://github.com/microsoft/aspire",
-      "stars": 6499,
+      "stars": 6500,
       "language": "C#",
       "description": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
       "prs": [
@@ -220,7 +220,7 @@
       "owner": "gazebosim",
       "name": "gz-physics",
       "url": "https://github.com/gazebosim/gz-physics",
-      "stars": 97,
+      "stars": 98,
       "language": "C++",
       "description": "Abstract physics interface designed to support simulation and rapid development of robot applications.",
       "prs": [
