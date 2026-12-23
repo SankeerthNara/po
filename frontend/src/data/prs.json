@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "total": 41,
   "repos": [
     {
@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 92139,
+      "stars": 92142,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -30,7 +30,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16314,
+      "stars": 16315,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -53,7 +53,7 @@
       "owner": "mozilla-mobile",
       "name": "firefox-ios",
       "url": "https://github.com/mozilla-mobile/firefox-ios",
-      "stars": 13092,
+      "stars": 13094,
       "language": "Swift",
       "description": "Firefox for iOS",
       "prs": [
@@ -105,7 +105,7 @@
       "owner": "microsoft",
       "name": "aspire",
       "url": "https://github.com/microsoft/aspire",
-      "stars": 6500,
+      "stars": 6501,
       "language": "C#",
       "description": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
       "prs": [
