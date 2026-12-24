@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 92158,
+      "stars": 92161,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -88,7 +88,7 @@
       "owner": "kornia",
       "name": "kornia",
       "url": "https://github.com/kornia/kornia",
-      "stars": 12571,
+      "stars": 12572,
       "language": "Python",
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "prs": [
@@ -203,7 +203,7 @@
       "owner": "gazebosim",
       "name": "gz-sensors",
       "url": "https://github.com/gazebosim/gz-sensors",
-      "stars": 178,
+      "stars": 179,
       "language": "C++",
       "description": "Provides numerous sensor models designed to generate realistic data from simulation environments.",
       "prs": [
