@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "total": 42,
   "repos": [
     {
@@ -186,7 +186,7 @@
       "owner": "google",
       "name": "xrblocks",
       "url": "https://github.com/google/xrblocks",
-      "stars": 551,
+      "stars": 552,
       "language": "TypeScript",
       "description": "XR Blocks is a lightweight WebXR + AI library for rapidly prototyping advanced AI + XR experiences.",
       "prs": [
@@ -203,7 +203,7 @@
       "owner": "gazebosim",
       "name": "gz-sensors",
       "url": "https://github.com/gazebosim/gz-sensors",
-      "stars": 179,
+      "stars": 180,
       "language": "C++",
       "description": "Provides numerous sensor models designed to generate realistic data from simulation environments.",
       "prs": [
@@ -237,7 +237,7 @@
       "owner": "OpenRailAssociation",
       "name": "netzgrafik-editor-frontend",
       "url": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend",
-      "stars": 93,
+      "stars": 94,
       "language": "TypeScript",
       "description": "The Netzgrafik-Editor is a powerful software that enables the creation, modification, and analysis of regular-interval timetable.  ",
       "prs": [
