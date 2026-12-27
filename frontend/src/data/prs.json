@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 92198,
+      "stars": 92203,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -53,7 +53,7 @@
       "owner": "mozilla-mobile",
       "name": "firefox-ios",
       "url": "https://github.com/mozilla-mobile/firefox-ios",
-      "stars": 13090,
+      "stars": 13089,
       "language": "Swift",
       "description": "Firefox for iOS",
       "prs": [
