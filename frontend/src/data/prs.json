@@ -7,7 +7,7 @@
       "owner": "opencv",
       "name": "opencv",
       "url": "https://github.com/opencv/opencv",
-      "stars": 92465,
+      "stars": 92477,
       "language": "C++",
       "description": "Open Source Computer Vision Library",
       "prs": [
@@ -30,7 +30,7 @@
       "owner": "Termix-SSH",
       "name": "Termix",
       "url": "https://github.com/Termix-SSH/Termix",
-      "stars": 16386,
+      "stars": 16389,
       "language": "TypeScript",
       "description": "Self-hosted, plugin-based server management.",
       "prs": [
@@ -169,7 +169,7 @@
       "owner": "opencv",
       "name": "opencv_extra",
       "url": "https://github.com/opencv/opencv_extra",
-      "stars": 980,
+      "stars": 981,
       "language": null,
       "description": "OpenCV extra data",
       "prs": [
